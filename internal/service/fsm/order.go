@@ -12,7 +12,7 @@ func (Service *FSMService) OrderStart(id int64) error {
 		Service.FSMRepo.Delete(id)
 		return err
 	}
-	err = Service.OrderRepo.Add(id, &entity.Order{UserID: id})
+	err = Service.OrderRepo.Add(id)
 	if err != nil {
 		Service.FSMRepo.Delete(id)
 		return err
@@ -73,35 +73,10 @@ func (Service *FSMService) ProcessOrderProductsWeight(id int64, weight int) erro
 		Service.FSMRepo.Delete(id)
 		return err
 	}
-	order, err := Service.OrderRepo.Get(id)
+	err := Service.OrderRepo.SetProduct(product)
 	if err != nil {
 		Service.FSMRepo.Delete(id)
 		return err
-	}
-	if order.Products == nil {
-		productmap = make(map[string]map[int]*entity.Product, 0)
-		_, exists := productmap[product.Name]
-		if !exists {
-			productmap[product.Name] = make(map[int]*entity.Product)
-		}
-		productmap[product.Name][product.Weight] = product
-		err = Service.OrderRepo.Add(id, &entity.Order{UserID: id, Products: productmap})
-		if err != nil {
-			Service.FSMRepo.Delete(id)
-			return err
-		}
-	} else {
-		productmap = order.Products
-		_, exists := productmap[product.Name]
-		if !exists {
-			productmap[product.Name] = make(map[int]*entity.Product)
-		}
-		productmap[product.Name][product.Weight] = product
-		err = Service.OrderRepo.Add(id, &entity.Order{UserID: id, Products: productmap})
-		if err != nil {
-			Service.FSMRepo.Delete(id)
-			return err
-		}
 	}
 	Service.FSMRepo.Set(id, "order_products_count")
 	return nil

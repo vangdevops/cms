@@ -3,8 +3,9 @@ package usecase
 import "cms/internal/entity"
 
 type OrderRepository interface {
-	Add(ID int64, Order *entity.Order) error
+	Add(ID int64) error
 	SetProduct(ID int64, Product *entity.Product) error
+	SetProductCount(ID int64, count int) error
 	SetPayType(ID int64, Paytype string) error
 	SetAddress(ID int64, Address string) error
 	SetDelivery(ID int64, Delivery string) error
