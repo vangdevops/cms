@@ -9,5 +9,6 @@ type ProductRepository interface {
 	SetPrice(Name string, Weight int, Price int) error
 	Delete(Name string, Weight int) error
 	Get(Name string, Weight int) (*entity.Product, error)
+	CheckName(Name string) error
 	List() (map[string]map[int]*entity.Product, error)
 }
