@@ -93,13 +93,7 @@ func (Service *FSMService) ProcessOrderProductsCount(id int64, count int) error 
 		Service.FSMRepo.Delete(id)
 		return err
 	}
-	err := Service.OrderRepo.SetProductCount(id)
-	if err != nil {
-		Service.FSMRepo.Delete(id)
-		return err
-	}
-	order.Products[fsmName][fsmWeight].Count = count
-	err = Service.OrderRepo.Add(id, order)
+	err := Service.OrderRepo.SetProductCount(fsmName, fsmWeight, id)
 	if err != nil {
 		Service.FSMRepo.Delete(id)
 		return err
@@ -158,13 +152,7 @@ func (Service *FSMService) ProcessOrderPreDelivery(id int64, text string) error 
 }
 
 func (Service *FSMService) ProcessOrderDelivery(id int64, text string) error {
-	order, err := Service.OrderRepo.Get(id)
-	if err != nil {
-		Service.FSMRepo.Delete(id)
-		return err
-	}
-	order.Delivery = text
-	err = Service.OrderRepo.Add(id, order)
+	err := Service.OrderRepo.SetDelivery(id, text)
 	if err != nil {
 		Service.FSMRepo.Delete(id)
 		return err
@@ -174,18 +162,13 @@ func (Service *FSMService) ProcessOrderDelivery(id int64, text string) error {
 }
 
 func (Service *FSMService) ProcessOrderPayType(id int64, text string) (bool, error) {
-	order, err := Service.OrderRepo.Get(id)
+	err := Service.OrderRepo.SetPayType(id, text)
 	if err != nil {
 		Service.FSMRepo.Delete(id)
 		return false, err
 	}
-	order.PayType = text
-	err = Service.OrderRepo.Add(id, order)
-	if err != nil {
-		Service.FSMRepo.Delete(id)
-		return false, err
-	}
-	if order.Delivery == "Самовывоз" {
+	delivery, err := Service.OrderRepo.GetDelivery(id)
+	if delivery == "Самовывоз" {
 		Service.FSMRepo.Set(id, "order_base_address")
 		return true, nil
 	}
@@ -194,13 +177,7 @@ func (Service *FSMService) ProcessOrderPayType(id int64, text string) (bool, err
 }
 
 func (Service *FSMService) ProcessOrderAddress(id int64, text string) error {
-	order, err := Service.OrderRepo.Get(id)
-	if err != nil {
-		Service.FSMRepo.Delete(id)
-		return err
-	}
-	order.Address = text
-	err = Service.OrderRepo.Add(id, order)
+	err := Service.OrderRepo.SetAddress(id, text)
 	if err != nil {
 		Service.FSMRepo.Delete(id)
 		return err
