@@ -178,6 +178,20 @@ func (repo *ProductRepository) Get(name string, weight int) (*entity.Product, er
 	return &product, nil
 }
 
+func (repo *ProductRepository) CheckName(name string) error {
+	if name == "" {
+		return fmt.Errorf("Product Name not set!")
+	}
+	var existingName string
+	query := `SELECT Name FROM products WHERE Name = ?`
+	err := repo.DB.QueryRow(query, name).Scan(&existingName)
+
+	if errors.Is(err, sql.ErrNoRows) {
+		return fmt.Errorf("Product name '%s' not found!", name)
+	}
+	return nil
+}
+
 func (repo *ProductRepository) List() (map[string]map[int]*entity.Product, error) {
 	query := `SELECT Name, Description, Image, Weight, Count, Price FROM products`
 

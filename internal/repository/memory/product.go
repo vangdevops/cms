@@ -116,6 +116,17 @@ func (repo *ProductRepository) Get(Name string, Weight int) (*entity.Product, er
 	return product, nil
 }
 
+func (repo *ProductRepository) CheckName(name string) error {
+	if name == "" {
+		return fmt.Errorf("Product Name not set!")
+	}
+	_, exists := repo.products[name]
+	if !exists {
+		return fmt.Errorf("Product name '%s' not found!")
+	}
+	return nil
+}
+
 func (repo *ProductRepository) List() (map[string]map[int]*entity.Product, error) {
 	if len(repo.products) == 0 {
 		return nil, fmt.Errorf("No Items in Database Products")
