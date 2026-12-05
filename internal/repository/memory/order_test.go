@@ -11,8 +11,7 @@ import (
 func TestOrderAddSuccessfully(t *testing.T) {
 	UserID := gofakeit.Int64()
 	repo := memory.NewOrderRepository()
-	Order := &entity.Order{UserID: UserID}
-	err := repo.Add(UserID, Order)
+	err := repo.Add(UserID)
 	if err != nil {
 		t.Errorf("Test Order Add Return error")
 	}
@@ -21,8 +20,7 @@ func TestOrderAddSuccessfully(t *testing.T) {
 func TestOrderAddError(t *testing.T) {
 	UserID := gofakeit.Int64()
 	repo := memory.NewOrderRepository()
-	Order := &entity.Order{}
-	err := repo.Add(UserID, Order)
+	err := repo.Add(UserID)
 	if err == nil {
 		t.Errorf("Test Order Add Return nil")
 	}
@@ -30,19 +28,18 @@ func TestOrderAddError(t *testing.T) {
 
 func TestOrderAddProductSuccessfully(t *testing.T) {
 	UserID := gofakeit.Int64()
-	order := &entity.Order{UserID: UserID}
 
 	ProductName := gofakeit.Name()
 	ProductWeight := gofakeit.Number(1, 10)
 	product := &entity.Product{Name: ProductName, Weight: ProductWeight}
 
 	repo := memory.NewOrderRepository()
-	err := repo.Add(UserID, order)
+	err := repo.Add(UserID)
 	if err != nil {
 		t.Errorf("Test Order RepoAdd AddProduct return error")
 	}
 
-	err = repo.AddProduct(UserID, product)
+	err = repo.SetProduct(UserID, product)
 	if err != nil {
 		t.Errorf("Test Order AddProduct return error")
 	}
@@ -54,7 +51,7 @@ func TestOrderAddProductNameError(t *testing.T) {
 	product := &entity.Product{Name: ProductName}
 
 	repo := memory.NewOrderRepository()
-	err := repo.AddProduct(UserID, product)
+	err := repo.SetProduct(UserID, product)
 	if err == nil {
 		t.Errorf("Test Order AddProduct return nil")
 	}
@@ -66,7 +63,7 @@ func TestOrderAddProductWeightError(t *testing.T) {
 	product := &entity.Product{Weight: ProductWeight}
 
 	repo := memory.NewOrderRepository()
-	err := repo.AddProduct(UserID, product)
+	err := repo.SetProduct(UserID, product)
 	if err == nil {
 		t.Errorf("Test Order AddProduct return nil")
 	}
@@ -74,19 +71,18 @@ func TestOrderAddProductWeightError(t *testing.T) {
 
 func TestOrderDeleteProductSuccessfully(t *testing.T) {
 	UserID := gofakeit.Int64()
-	order := &entity.Order{UserID: UserID}
 
 	ProductName := gofakeit.Name()
 	ProductWeight := gofakeit.Number(1, 10)
 	product := &entity.Product{Name: ProductName, Weight: ProductWeight}
 
 	repo := memory.NewOrderRepository()
-	err := repo.Add(UserID, order)
+	err := repo.Add(UserID)
 	if err != nil {
 		t.Errorf("Test Order RepoAdd AddProduct return error")
 	}
 
-	err = repo.AddProduct(UserID, product)
+	err = repo.SetProduct(UserID, product)
 	if err != nil {
 		t.Errorf("Test Order RepoAddProduct Delete return error")
 	}
@@ -110,19 +106,15 @@ func TestOrderDeleteProductError(t *testing.T) {
 
 func TestOrderGetSuccessfully(t *testing.T) {
 	UserID := gofakeit.Int64()
-	order := &entity.Order{UserID: UserID}
 
 	repo := memory.NewOrderRepository()
-	err := repo.Add(UserID, order)
+	err := repo.Add(UserID)
 	if err != nil {
 		t.Errorf("Test Order RepoAdd Get return error")
 	}
-	testorder, err := repo.Get(UserID)
+	_, err = repo.Get(UserID)
 	if err != nil {
 		t.Errorf("Test Order Get return error")
-	}
-	if testorder != order {
-		t.Errorf("Test Order Not equal to order!")
 	}
 }
 
@@ -137,9 +129,8 @@ func TestOrderGetError(t *testing.T) {
 
 func TestOrderListSuccessfully(t *testing.T) {
 	UserID := gofakeit.Int64()
-	order := &entity.Order{UserID: UserID}
 	repo := memory.NewOrderRepository()
-	err := repo.Add(UserID, order)
+	err := repo.Add(UserID)
 	if err != nil {
 		t.Errorf("Test Order RepoAdd Get return error")
 	}

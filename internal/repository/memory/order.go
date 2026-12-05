@@ -53,6 +53,28 @@ func (repo *OrderRepository) SetProductCount(ID int64, name string, weight, coun
 	return nil
 }
 
+func (repo *OrderRepository) GetProductCount(ID int64, name string, weight int) (int, error) {
+	if ID == 0 {
+		return 0, fmt.Errorf("ID not set!")
+	}
+	if name == "" || weight == 0 {
+		return 0, fmt.Errorf("Product name or weight not set!")
+	}
+	_, exists := repo.orders[ID]
+	if !exists {
+		return 0, fmt.Errorf("OrderID: '%d' not found", ID)
+	}
+	_, exists = repo.orders[ID].Products[name][weight]
+	if !exists {
+		return 0, fmt.Errorf("Product: '%s' with weight '%d' not found!", name, weight)
+	}
+	count := repo.orders[ID].Products[name][weight].Count
+	if count == 0 {
+		return 0, fmt.Errorf("Product Count not found!")
+	}
+	return count, nil
+}
+
 func (repo *OrderRepository) DeleteProduct(ID int64, Name string, Weight int) error {
 	if ID == 0 || Name == "" || Weight == 0 {
 		return fmt.Errorf("ID or Name or Weight not set!")

@@ -122,7 +122,7 @@ func (repo *ProductRepository) CheckName(name string) error {
 	}
 	_, exists := repo.products[name]
 	if !exists {
-		return fmt.Errorf("Product name '%s' not found!")
+		return fmt.Errorf("Product name '%s' not found!", name)
 	}
 	return nil
 }
