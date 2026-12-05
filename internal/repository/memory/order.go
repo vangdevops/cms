@@ -15,15 +15,15 @@ func NewOrderRepository() *OrderRepository {
 	}
 }
 
-func (repo *OrderRepository) Add(ID int64, Order *entity.Order) error {
-	if ID == 0 || Order.UserID == 0 {
-		return fmt.Errorf("ID or Order UserID Not Found!")
+func (repo *OrderRepository) Add(ID int64) error {
+	if ID == 0 {
+		return fmt.Errorf("ID Not Found!")
 	}
-	repo.orders[ID] = Order
+	repo.orders[ID] = &entity.Order{UserID: ID}
 	return nil
 }
 
-func (repo *OrderRepository) AddProduct(ID int64, Product *entity.Product) error {
+func (repo *OrderRepository) SetProduct(ID int64, Product *entity.Product) error {
 	if ID == 0 || Product.Name == "" || Product.Weight == 0 {
 		return fmt.Errorf("ID or Product Name or Product Weight not set!")
 	}
@@ -36,6 +36,20 @@ func (repo *OrderRepository) AddProduct(ID int64, Product *entity.Product) error
 		repo.orders[ID].Products[Product.Name] = make(map[int]*entity.Product)
 	}
 	repo.orders[ID].Products[Product.Name][Product.Weight] = Product
+	return nil
+}
+
+func (repo *OrderRepository) SetProductCount(ID int64, name string, weight, count int) error {
+	if ID == 0 {
+		return fmt.Errorf("ID not set!")
+	}
+	if name == "" || weight == 0 {
+		return fmt.Errorf("Product name or weight not set!")
+	}
+	if count == 0 {
+		return fmt.Errorf("Product count not set!")
+	}
+	repo.orders[ID].Products[name][weight].Count = count
 	return nil
 }
 
