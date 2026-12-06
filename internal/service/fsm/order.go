@@ -1,7 +1,6 @@
 package fsm
 
 import (
-	"cms/internal/entity"
 	"errors"
 )
 
@@ -46,10 +45,10 @@ func (Service *FSMService) ProcessOrderProducts(id int64, text string) error {
 		return err
 	}
 	Service.FSMRepo.Set(id, "order_products_weight")
+	return nil
 }
 
 func (Service *FSMService) ProcessOrderProductsWeight(id int64, weight int) error {
-	var productmap map[string]map[int]*entity.Product
 	err := Service.FSMRepo.SetWeight(id, weight)
 	if err != nil {
 		Service.FSMRepo.Delete(id)
@@ -65,7 +64,7 @@ func (Service *FSMService) ProcessOrderProductsWeight(id int64, weight int) erro
 		Service.FSMRepo.Delete(id)
 		return err
 	}
-	err := Service.OrderRepo.SetProduct(product)
+	err = Service.OrderRepo.SetProduct(id, product)
 	if err != nil {
 		Service.FSMRepo.Delete(id)
 		return err
@@ -85,7 +84,7 @@ func (Service *FSMService) ProcessOrderProductsCount(id int64, count int) error 
 		Service.FSMRepo.Delete(id)
 		return err
 	}
-	err := Service.OrderRepo.SetProductCount(id, fsmName, fsmWeight, count)
+	err = Service.OrderRepo.SetProductCount(id, fsmName, fsmWeight, count)
 	if err != nil {
 		Service.FSMRepo.Delete(id)
 		return err
