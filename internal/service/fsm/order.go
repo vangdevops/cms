@@ -85,7 +85,7 @@ func (Service *FSMService) ProcessOrderProductsCount(id int64, count int) error 
 		Service.FSMRepo.Delete(id)
 		return err
 	}
-	err := Service.OrderRepo.SetProductCount(fsmName, fsmWeight, id)
+	err := Service.OrderRepo.SetProductCount(id, fsmName, fsmWeight, count)
 	if err != nil {
 		Service.FSMRepo.Delete(id)
 		return err

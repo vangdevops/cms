@@ -75,6 +75,92 @@ func (repo *OrderRepository) GetProductCount(ID int64, name string, weight int) 
 	return count, nil
 }
 
+func (repo *OrderRepository) SetPayType(ID int64, Paytype string) error {
+	if ID == 0 {
+		return fmt.Errorf("ID not set")
+	}
+	if Paytype == "" {
+		return fmt.Errorf("PayType not set")
+	}
+	repo.orders[ID].PayType = Paytype
+	return nil
+}
+
+func (repo *OrderRepository) GetPayType(ID int64) (string, error) {
+	if ID == 0 {
+		return "", fmt.Errorf("ID not set")
+	}
+	_, exists := repo.orders[ID]
+	if !exists {
+		return "", fmt.Errorf("Order ID: '%d' not found!", ID)
+	}
+	PayType := repo.orders[ID].PayType
+	if PayType == "" {
+		return "", fmt.Errorf("PayType not found")
+	}
+	return PayType, nil
+}
+
+func (repo *OrderRepository) SetAddress(ID int64, Address string) error {
+	if ID == 0 {
+		return fmt.Errorf("ID not set")
+	}
+	if Address == "" {
+		return fmt.Errorf("Address not set")
+	}
+	_, exists := repo.orders[ID]
+	if !exists {
+		return fmt.Errorf("Order ID: '%d' not found!", ID)
+	}
+	repo.orders[ID].Address = Address
+	return nil
+}
+
+func (repo *OrderRepository) GetAddress(ID int64) (string, error) {
+	if ID == 0 {
+		return "", fmt.Errorf("ID not set")
+	}
+	_, exists := repo.orders[ID]
+	if !exists {
+		return "", fmt.Errorf("Order ID: '%d' not found!", ID)
+	}
+	Address := repo.orders[ID].Address
+	if Address == "" {
+		return "", fmt.Errorf("Address not found")
+	}
+	return Address, nil
+}
+
+func (repo *OrderRepository) SetDelivery(ID int64, Delivery string) error {
+	if ID == 0 {
+		return fmt.Errorf("ID not set")
+	}
+	if Delivery == "" {
+		return fmt.Errorf("Delivery not set")
+	}
+	_, exists := repo.orders[ID]
+	if !exists {
+		return fmt.Errorf("Order ID: '%d' not found!", ID)
+	}
+	repo.orders[ID].Delivery = Delivery
+	return nil
+}
+
+func (repo *OrderRepository) GetDelivery(ID int64) (string, error) {
+	if ID == 0 {
+		return "", fmt.Errorf("ID not set")
+	}
+	_, exists := repo.orders[ID]
+	if !exists {
+		return "", fmt.Errorf("Order ID: '%d' not found!", ID)
+	}
+	Delivery := repo.orders[ID].Delivery
+	if Delivery == "" {
+		return "", fmt.Errorf("Delivery not found")
+	}
+	return Delivery, nil
+}
+
 func (repo *OrderRepository) DeleteProduct(ID int64, Name string, Weight int) error {
 	if ID == 0 || Name == "" || Weight == 0 {
 		return fmt.Errorf("ID or Name or Weight not set!")
