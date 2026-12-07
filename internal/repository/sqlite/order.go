@@ -37,44 +37,25 @@ func NewOrderRepository() *OrderRepository {
 	return &OrderRepository{DB: db}
 }
 
-func (repo *OrderRepository) Add(ID int64, order *entity.Order) error {
-	if ID == 0 || order == nil {
-		return fmt.Errorf("ID or order not set!")
+func (repo *OrderRepository) Add(ID int64) error {
+	if ID == 0 {
+		return fmt.Errorf("ID not set!")
 	}
-
-	encodedProducts, err := json.Marshal(order.Products)
-	if err != nil {
-		return fmt.Errorf("failed to marshal order products: %w", err)
-	}
-	jsonStr := string(encodedProducts)
 
 	var existingID int64
 	checkQuery := `SELECT CustomerID FROM orders WHERE CustomerID = ?`
-	err = repo.DB.QueryRow(checkQuery, ID).Scan(&existingID)
+	err := repo.DB.QueryRow(checkQuery, ID).Scan(&existingID)
 
-	if err != nil {
-		if errors.Is(err, sql.ErrNoRows) {
-			insertQuery := `
-				INSERT INTO orders (CustomerID, Products, PayType, Address, Delivery)
-				VALUES (?, ?, ?, ?, ?)`
-			_, err := repo.DB.Exec(insertQuery, ID, jsonStr, order.PayType, order.Address, order.Delivery)
-			if err != nil {
-				return fmt.Errorf("failed to insert order %d: %w", ID, err)
-			}
-			return nil
+	if errors.Is(err, sql.ErrNoRows) {
+		insertQuery := `
+				INSERT INTO orders (CustomerID)
+				VALUES (?)`
+		_, err := repo.DB.Exec(insertQuery, ID)
+		if err != nil {
+			return fmt.Errorf("failed to insert ID %d: %w", ID, err)
 		}
-		return fmt.Errorf("failed to check existing order %d: %w", ID, err)
+		return nil
 	}
-
-	updateQuery := `
-		UPDATE orders
-		SET Products = ?, PayType = ?, Address = ?, Delivery = ?
-		WHERE CustomerID = ?`
-	_, err = repo.DB.Exec(updateQuery, jsonStr, order.PayType, order.Address, order.Delivery, ID)
-	if err != nil {
-		return fmt.Errorf("failed to update order %d: %w", ID, err)
-	}
-
 	return nil
 }
 
