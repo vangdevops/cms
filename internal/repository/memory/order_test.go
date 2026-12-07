@@ -18,7 +18,8 @@ func TestOrderAddSuccessfully(t *testing.T) {
 }
 
 func TestOrderAddError(t *testing.T) {
-	UserID := gofakeit.Int64()
+	var UserID int64
+	UserID = 0
 	repo := memory.NewOrderRepository()
 	err := repo.Add(UserID)
 	if err == nil {

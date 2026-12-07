@@ -59,6 +59,24 @@ func (repo *OrderRepository) Add(ID int64) error {
 	return nil
 }
 
+func (repo *OrderRepository) SetProduct(ID int64, Product *entity.Product) error {}
+
+func (repo *OrderRepository) SetProductCount(ID int64, name string, weight, count int) error {}
+
+func (repo *OrderRepository) GetProductCount(ID int64, name string, weight int) (int, error) {}
+
+func (repo *OrderRepository) SetPayType(ID int64, PayType string) error {}
+
+func (repo *OrderRepository) GetPayType(ID int64) (string, error) {}
+
+func (repo *OrderRepository) SetAddress(ID int64, Address string) error {}
+
+func (repo *OrderRepository) GetAddress(ID int64) (string, error) {}
+
+func (repo *OrderRepository) SetDelivery(ID int64, Delivery string) error {}
+
+func (repo *OrderRepository) GetDelivery(ID int64) (string, error) {}
+
 func (repo *OrderRepository) DeleteProduct(ID int64, name string, weight int) error {
 	if ID == 0 || name == "" || weight == 0 {
 		return fmt.Errorf("ID or name or weight not set!")
