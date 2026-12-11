@@ -59,27 +59,84 @@ func (repo *OrderRepository) Add(ID int64) error {
 	return nil
 }
 
-func (repo *OrderRepository) SetProduct(ID int64, Product *entity.Product) error {}
+func (repo *OrderRepository) SetProduct(ID int64, Product *entity.Product) error {
+	if ID == 0 {
+		return fmt.Errorf("ID not set!")
+	}
+}
 
-func (repo *OrderRepository) SetProductCount(ID int64, name string, weight, count int) error {}
+func (repo *OrderRepository) SetProductCount(ID int64, name string, weight, count int) error {
+	if ID == 0 {
+		return fmt.Errorf("ID not set!")
+	}
+	if name == "" || weight == 0 {
+		return fmt.Errorf("name or weight not set!")
+	}
+	if count == 0 {
+		return fmt.Errorf("count not set!")
+	}
+}
 
-func (repo *OrderRepository) GetProductCount(ID int64, name string, weight int) (int, error) {}
+func (repo *OrderRepository) GetProductCount(ID int64, name string, weight int) (int, error) {
+	if ID == 0 {
+		return 0, fmt.Errorf("ID not set!")
+	}
+	if name == "" || weight == 0 {
+		return 0, fmt.Errorf("name or weight not set!")
+	}
+}
 
-func (repo *OrderRepository) SetPayType(ID int64, PayType string) error {}
+func (repo *OrderRepository) SetPayType(ID int64, PayType string) error {
+	if ID == 0 {
+		return fmt.Errorf("ID not set!")
+	}
+	if PayType == "" {
+		return fmt.Errorf("PayType not set!")
+	}
+}
 
-func (repo *OrderRepository) GetPayType(ID int64) (string, error) {}
+func (repo *OrderRepository) GetPayType(ID int64) (string, error) {
+	if ID == 0 {
+		return "", fmt.Errorf("ID not set!")
+	}
+}
 
-func (repo *OrderRepository) SetAddress(ID int64, Address string) error {}
+func (repo *OrderRepository) SetAddress(ID int64, Address string) error {
+	if ID == 0 {
+		return fmt.Errorf("ID not set!")
+	}
+	if Address == "" {
+		return fmt.Errorf("Address not set!")
+	}
+}
 
-func (repo *OrderRepository) GetAddress(ID int64) (string, error) {}
+func (repo *OrderRepository) GetAddress(ID int64) (string, error) {
+	if ID == 0 {
+		return "", fmt.Errorf("ID not set!")
+	}
+}
 
-func (repo *OrderRepository) SetDelivery(ID int64, Delivery string) error {}
+func (repo *OrderRepository) SetDelivery(ID int64, Delivery string) error {
+	if ID == 0 {
+		return fmt.Errorf("ID not set!")
+	}
+	if Delivery == "" {
+		return fmt.Errorf("Delivery not set!")
+	}
+}
 
-func (repo *OrderRepository) GetDelivery(ID int64) (string, error) {}
+func (repo *OrderRepository) GetDelivery(ID int64) (string, error) {
+	if ID == 0 {
+		return "", fmt.Errorf("ID not set!")
+	}
+}
 
 func (repo *OrderRepository) DeleteProduct(ID int64, name string, weight int) error {
-	if ID == 0 || name == "" || weight == 0 {
-		return fmt.Errorf("ID or name or weight not set!")
+	if ID == 0 {
+		return fmt.Errorf("ID not set!")
+	}
+	if name == "" || weight == 0 {
+		return fmt.Errorf("name or weight not set!")
 	}
 	query := `
 		SELECT Products 
